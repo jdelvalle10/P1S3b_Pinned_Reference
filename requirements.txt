@@ -1,0 +1,7 @@
+# Exact versions pinned by the protocol (section 8). Tested on CPython 3.12.
+numpy==2.5.3
+pillow==12.3.0
+ImageHash==4.3.2
+PyWavelets==1.8.0
+# SciPy is required by ImageHash (pHash); the version of the reference environment (protocol section 8).
+scipy==1.18.1

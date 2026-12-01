@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.part
+# generated data never belongs in the repository
+reference.jpg
+reference.png
+pinned_reference.csv
+pinned_distances.csv
+run_metadata.json
