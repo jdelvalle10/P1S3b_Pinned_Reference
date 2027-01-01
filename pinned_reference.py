@@ -71,7 +71,10 @@ SELECTION_RULES = {"split": "trainval", "min_short_side": 400, "area_min": 0.01,
 PNG_COMPRESS_LEVEL = 6
 
 # Versions pinned by the protocol (section 8); they must also equal those P1S3 recorded for its run.
-PINNED = {"ImageHash": "4.3.2", "PyWavelets": "1.8.0", "numpy": "2.5.3", "pillow": "12.3.0", "scipy": "1.18.1"}
+# SciPy (required by ImageHash's pHash) is detected at run time and recorded, never hard-pinned: the
+# section-6 hash calls are identical in every environment, and P1S3 itself leaves SciPy unpinned.
+PINNED = {"ImageHash": "4.3.2", "PyWavelets": "1.8.0", "numpy": "2.5.3", "pillow": "12.3.0"}
+RECORDED = tuple(PINNED) + ("scipy",)
 
 REF_FIELDS = ["image_id", "split", "file_name", "width", "height", "license_id", "coco_url", "selection_order",
               "jpg_sha256", "pixels_sha1", "png_sha256"] + list(HASHES)
@@ -121,7 +124,7 @@ def png_bytes(arr):
 
 def package_versions():
     out = {}
-    for name in PINNED:
+    for name in RECORDED:
         try:
             out[name] = metadata.version(name)
         except metadata.PackageNotFoundError:
