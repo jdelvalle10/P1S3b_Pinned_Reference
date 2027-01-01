@@ -54,7 +54,9 @@ class PureFunctions(unittest.TestCase):
                                               "area_max": 0.20})
         self.assertEqual(pr.PNG_COMPRESS_LEVEL, 6)
         self.assertEqual(pr.PINNED["ImageHash"], "4.3.2")
-        self.assertEqual(pr.PINNED["scipy"], "1.18.1")
+        # SciPy is detected at run time and recorded, never hard-pinned (same policy as P1S3).
+        self.assertNotIn("scipy", pr.PINNED)
+        self.assertIn("scipy", pr.RECORDED)
 
     def test_version_check(self):
         self.assertEqual(pr.check_versions(dict(pr.PINNED)), [])
